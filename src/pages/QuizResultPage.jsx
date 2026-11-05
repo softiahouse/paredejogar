@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { getLevel, getResultMessage } from '../quiz/resultLevels'
 import '../quiz/quiz.css'
+import { registrarEvento } from '../lib/municipio'
 
 export default function QuizResultPage() {
   const location = useLocation()
@@ -13,6 +14,11 @@ export default function QuizResultPage() {
   const isFamilia = quizType === 'family'
 
   const [fillPct, setFillPct] = useState(0)
+
+  useEffect(() => {
+    if (score == null) return
+    registrarEvento(isFamilia ? 'termometro_familia' : 'termometro', { chaveUnica: `quiz_${location.key}`, porSessao: true })
+  }, [score, isFamilia, location.key])
 
   useEffect(() => {
     if (score == null) return

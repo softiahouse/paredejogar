@@ -1,4 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { useEffect } from 'react'
+import { capturarCidadeDaUrl, registrarEvento } from './lib/municipio'
+import GestaoPage from './pages/GestaoPage'
 import { AuthProvider } from './hooks/useAuth'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -38,6 +41,11 @@ function Layout({ children, noFooter }) {
 }
 
 export default function App() {
+  useEffect(() => {
+    capturarCidadeDaUrl()
+    registrarEvento('acesso', { chaveUnica: 'acesso', porSessao: true })
+  }, [])
+
   return (
     <BrowserRouter>
       <AuthProvider>
@@ -79,6 +87,7 @@ export default function App() {
           <Route path="/blog/admin" element={<BlogAdminPage />} />
           <Route path="/especialistas" element={<DiretorioPage />} />
           <Route path="/angel" element={<AngelPage />} />
+          <Route path="/gestao/:slug" element={<GestaoPage />} />
           <Route path="*" element={<Layout><div style={{ padding: '120px 24px', textAlign: 'center' }}><h2>Página não encontrada</h2></div></Layout>} />
         </Routes>
         <BotaoEmergencia modulosLiberados={[]} inline={false} />

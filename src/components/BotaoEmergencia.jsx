@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { LEGENDA_CURVA, LEGENDA_RESPIRACAO } from "../data/emergenciaLegendas";
 import { supabase } from "../lib/supabaseClient";
 
@@ -331,8 +332,11 @@ export default function BotaoEmergencia({ modulosLiberados = [], inline = false 
     setEtapa("curva");
   }
 
+  const { pathname } = useLocation();
   const totalRespondidas = Object.keys(respostas).length;
   const todasRespondidas = blocoAtual && totalRespondidas === blocoAtual.perguntas.length;
+
+  if (pathname.startsWith("/gestao")) return null;
 
   return (
     <>

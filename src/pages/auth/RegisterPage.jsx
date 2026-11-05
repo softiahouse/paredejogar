@@ -1,10 +1,20 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { listarMunicipios, definirCidade, registrarEvento } from '../../lib/municipio'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 
 export default function RegisterPage() {
   const { signUp, signInWithGoogle } = useAuth()
-  const [form, setForm] = useState({ email: '', password: '', confirm: '' })
+  const [form, setForm] = useState(() => {
+    let cidade = ''
+    try { cidade = window.localStorage.getItem('pdj_cidade') || '' } catch { /* sem storage */ }
+    return { email: '', password: '', confirm: '', cidade }
+  })
+  const [municipios, setMunicipios] = useState([])
+
+  useEffect(() => {
+    listarMunicipios().then(setMunicipios)
+  }, [])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
@@ -15,8 +25,13 @@ export default function RegisterPage() {
     if (form.password.length < 6) { setError('A senha deve ter pelo menos 6 caracteres.'); return }
     if (form.password !== form.confirm) { setError('As senhas não conferem.'); return }
     setLoading(true)
-    const { error } = await signUp(form.email, form.password)
+    const cidade = form.cidade && form.cidade !== 'outra' ? form.cidade : null
+    const { error } = await signUp(form.email, form.password, cidade ? { cidade } : {})
     if (error) { setError(error.message); setLoading(false); return }
+    if (cidade) {
+      definirCidade(cidade)
+      registrarEvento('cadastro', { chaveUnica: `cad_${form.email.toLowerCase()}` })
+    }
     setSuccess(true)
   }
 
@@ -71,6 +86,17 @@ export default function RegisterPage() {
               <label style={{ display: 'block', fontWeight: 600, fontSize: 13, marginBottom: 8, color: 'var(--navy)' }}>Confirmar senha</label>
               <input className="input" type="password" required value={form.confirm} onChange={e => setForm({...form, confirm: e.target.value})} placeholder="Repita sua senha" />
             </div>
+            {municipios.length > 0 && (
+              <div>
+                <label htmlFor="cidade" style={{ display: 'block', fontWeight: 600, fontSize: 13, marginBottom: 8, color: 'var(--navy)' }}>Sua cidade <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>(opcional)</span></label>
+                <select id="cidade" className="input" value={form.cidade} onChange={e => setForm({...form, cidade: e.target.value})}>
+                  <option value="">Prefiro não informar</option>
+                  {municipios.map(m => <option key={m.slug} value={m.slug}>{m.nome} ({m.uf})</option>)}
+                  <option value="outra">Outra cidade</option>
+                </select>
+                <p style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 6, lineHeight: 1.5 }}>Usamos só para contar quantas pessoas de cada cidade participam, sem identificar ninguém.</p>
+              </div>
+            )}
             {error && <div className="alert-error">{error}</div>}
             <button type="submit" className="btn-primary" disabled={loading} style={{ width: '100%', textAlign: 'center' }}>
               {loading ? 'Criando conta...' : 'Criar minha conta gratuita'}

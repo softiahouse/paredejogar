@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
 import { modulos } from "../data/modulosContent";
 import { verificarAcessoModulo } from "../lib/acesso";
+import { registrarEvento } from "../lib/municipio";
 
 /** Fragmentos de texto com trechos **negrito** (sem markdown completo). */
 function partesComNegrito(texto) {
@@ -79,6 +80,13 @@ export default function AulaPage() {
     if (isUltimaAula) {
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
+        const { data: jaConcluido } = await supabase
+          .from("progresso_usuario")
+          .select("modulo_id")
+          .eq("user_id", user.id)
+          .eq("modulo_id", mId)
+          .maybeSingle();
+        if (!jaConcluido) registrarEvento("modulo_concluido", { modulo: mId, chaveUnica: `mod${mId}_${user.id}` });
         await supabase
           .from("progresso_usuario")
           .upsert(

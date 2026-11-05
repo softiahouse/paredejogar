@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
 import { modulos } from "../data/modulosContent";
+import { registrarEvento } from "../lib/municipio";
 
 function buildIndiceGeral() {
   return Object.keys(modulos)
@@ -34,6 +35,7 @@ export default function CertificadoPage() {
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
+      if (data?.user) registrarEvento("certificado", { chaveUnica: `cert_${data.user.id}` });
       const nome =
         data?.user?.user_metadata?.full_name ||
         data?.user?.user_metadata?.name ||
