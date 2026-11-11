@@ -11,6 +11,7 @@
   font: 600 18px var(--f-body); letter-spacing: .06em; padding: 14px 16px; border-radius: 14px;
   border: 1px solid rgba(21,38,28,.15); background: rgba(255,255,255,.85); color: var(--ink);
 }
+.gt-login .gt-mun { margin: -12px 0 18px; color: var(--ink); }
 .gt-erro { color: #a23a26; font-size: 14px; margin: 0; }
 
 .gt-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 12px 4px 16px; }

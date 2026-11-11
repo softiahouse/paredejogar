@@ -12,6 +12,7 @@ const METRICAS = [
   { id: 'modulos', rotulo: 'Módulos concluídos', desc: 'Etapas do programa finalizadas' },
   { id: 'certificados', rotulo: 'Certificados', desc: 'Programa completo' },
 ]
+const NOMES_CIDADE = { 'sao-borja': 'São Borja (RS)', uruguaiana: 'Uruguaiana (RS)' }
 const NOMES_MOD = ['Interrupção', 'Sensibilização', 'Autorregulação', 'Reorganização', 'Prevenção de recaídas']
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 const fmtMes = (s) => { const [a, m] = s.split('-'); return `${MESES[Number(m) - 1]}/${a.slice(2)}` }
@@ -90,7 +91,7 @@ export default function GestaoPage() {
     setCarregando(false)
     if (error) { setErro('Não foi possível carregar o painel agora. Tente de novo em alguns minutos.'); return }
     if (!data?.ok) {
-      setErro('Código não confere. Confira o código recebido da equipe do PareDeJogar.')
+      setErro('Senha incorreta. Confira a senha recebida da equipe do PareDeJogar.')
       try { window.sessionStorage.removeItem(chaveSessao(slug)) } catch { /* sem storage */ }
       return
     }
@@ -126,11 +127,12 @@ export default function GestaoPage() {
         {!dados ? (
           <section className="pt-glass gt-login">
             <h1>Painel da gestão pública</h1>
+            <p className="gt-mun">Município: <strong>{NOMES_CIDADE[slug] || slug}</strong></p>
             <p>Acompanhe a adesão ao programa PareDeJogar no seu município. Os dados são agregados e anônimos.</p>
             <form onSubmit={(e) => { e.preventDefault(); if (codigo.trim()) entrar(codigo.trim()) }}>
-              <label htmlFor="cod">Código de acesso</label>
+              <label htmlFor="cod">Senha de acesso</label>
               <input id="cod" value={codigo} onChange={(e) => setCodigo(e.target.value.toUpperCase())}
-                placeholder="Ex.: SB-XXXX-XXXX" autoComplete="off" autoCapitalize="characters" />
+                type="password" placeholder="Digite a senha" autoComplete="current-password" autoCapitalize="characters" />
               {erro && <p className="gt-erro" role="alert">{erro}</p>}
               <button type="submit" className="pt-btn pt-btn--solid" disabled={carregando}>
                 {carregando ? 'Verificando...' : 'Entrar no painel'}
