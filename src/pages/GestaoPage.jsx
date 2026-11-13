@@ -12,7 +12,7 @@ const METRICAS = [
   { id: 'modulos', rotulo: 'Módulos concluídos', desc: 'Etapas do programa finalizadas' },
   { id: 'certificados', rotulo: 'Certificados', desc: 'Programa completo' },
 ]
-const NOMES_CIDADE = { 'sao-borja': 'São Borja (RS)', uruguaiana: 'Uruguaiana (RS)' }
+const NOMES_CIDADE = { 'sao-borja': 'São Borja (RS)', uruguaiana: 'Uruguaiana (RS)', itaara: 'Itaara (RS)' }
 const NOMES_MOD = ['Interrupção', 'Sensibilização', 'Autorregulação', 'Reorganização', 'Prevenção de recaídas']
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 const fmtMes = (s) => { const [a, m] = s.split('-'); return `${MESES[Number(m) - 1]}/${a.slice(2)}` }
