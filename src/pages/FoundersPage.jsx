@@ -175,19 +175,19 @@ function Dashboard({ dados, onReload }) {
       <KPIs totais={dados.totais_globais || {}} porStatus={dados.por_status || {}} />
 
       <div style={gridMapa}>
-        <section className="pt-glass" style={cardStyle}>
+        <section style={cardStyle}>
           <h2 style={h2Style}>Mapa do Rio Grande do Sul</h2>
           <MapaRS cidades={dados.cidades || []} />
           <LegendaMapa />
         </section>
 
-        <section className="pt-glass" style={cardStyle}>
+        <section style={cardStyle}>
           <h2 style={h2Style}>Adicionar cidade</h2>
           <FormAdicionar onPronto={onReload} />
         </section>
       </div>
 
-      <section className="pt-glass" style={{ ...cardStyle, marginTop: 20 }}>
+      <section style={{ ...cardStyle, marginTop: 20 }}>
         <h2 style={h2Style}>Cidades no pipeline ({(dados.cidades || []).length})</h2>
         <ListaCidades cidades={dados.cidades || []} onReload={onReload} />
       </section>
@@ -210,7 +210,7 @@ function KPIs({ totais, porStatus }) {
     <>
       <div style={kpiGrid}>
         {kpis.map((k) => (
-          <div key={k.k} className="pt-glass" style={kpiBox}>
+          <div key={k.k} style={kpiBox}>
             <b style={kpiNum}>{fmtNum(k.val)}</b>
             <span style={kpiLabel}>{k.rotulo}</span>
           </div>
@@ -219,12 +219,12 @@ function KPIs({ totais, porStatus }) {
 
       <div style={{ ...kpiGrid, marginTop: 14 }}>
         {STATUS_OPCOES.map((s) => (
-          <div key={s.id} className="pt-glass" style={{ ...kpiBox, borderLeft: `4px solid ${s.cor}` }}>
+          <div key={s.id} style={{ ...kpiBox, borderLeft: `4px solid ${s.cor}` }}>
             <b style={kpiNum}>{fmtNum(porStatus[s.id] || 0)}</b>
             <span style={kpiLabel}>{s.rotulo}</span>
           </div>
         ))}
-        <div className="pt-glass" style={{ ...kpiBox, borderLeft: `4px solid #fff` }}>
+        <div style={{ ...kpiBox, borderLeft: `4px solid #fff` }}>
           <b style={kpiNum}>{fmtNum(totalCidades)}</b>
           <span style={kpiLabel}>Cidades no pipeline</span>
         </div>
@@ -249,11 +249,11 @@ function MapaRS({ cidades }) {
            aria-label="Mapa estilizado do Rio Grande do Sul com cidades em prospecao">
         <defs>
           <linearGradient id="rsFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="rgba(125,199,66,0.18)" />
-            <stop offset="100%" stopColor="rgba(59,109,17,0.28)" />
+            <stop offset="0%" stopColor="rgba(16,36,10,0.70)" />
+            <stop offset="100%" stopColor="rgba(8,20,4,0.85)" />
           </linearGradient>
         </defs>
-        <polygon points={pontosContorno} fill="url(#rsFill)" stroke="rgba(255,255,255,0.35)" strokeWidth="2" strokeLinejoin="round" />
+        <polygon points={pontosContorno} fill="url(#rsFill)" stroke="rgba(125,199,66,0.55)" strokeWidth="2" strokeLinejoin="round" />
 
         {comCoord.map((c) => {
           const [x, y] = projetar(c.lat, c.lng)
@@ -531,8 +531,11 @@ const btnLogout = {
 }
 const h2Style = { marginTop: 0, marginBottom: 14, color: '#fff', fontSize: 18 }
 const cardStyle = {
-  padding: 24, borderRadius: 20, background: 'rgba(255,255,255,0.06)',
-  border: '1px solid rgba(255,255,255,0.12)',
+  padding: 24, borderRadius: 20,
+  background: 'rgba(8,20,4,0.55)',
+  border: '1px solid rgba(125,199,66,0.18)',
+  backdropFilter: 'blur(6px)',
+  WebkitBackdropFilter: 'blur(6px)',
 }
 const gridMapa = {
   display: 'grid', gap: 20, marginTop: 20,
@@ -543,8 +546,11 @@ const kpiGrid = {
   gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
 }
 const kpiBox = {
-  padding: '14px 16px', borderRadius: 14, background: 'rgba(255,255,255,0.08)',
-  border: '1px solid rgba(255,255,255,0.14)',
+  padding: '14px 16px', borderRadius: 14,
+  background: 'rgba(8,20,4,0.55)',
+  border: '1px solid rgba(125,199,66,0.18)',
+  backdropFilter: 'blur(6px)',
+  WebkitBackdropFilter: 'blur(6px)',
   display: 'flex', flexDirection: 'column', gap: 2,
 }
 const kpiNum = { color: '#fff', fontSize: 24, fontWeight: 700, fontFamily: 'DM Serif Display, serif' }
